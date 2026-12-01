@@ -44,6 +44,11 @@ describe('parse(string)', () => {
     expect(parse('1.5h')).toBe(5400000);
   });
 
+  it('preserves fractional hours in a deterministic regression case', () => {
+    expect(parse('0.5h')).toBe(1800000);
+    expect(parse('-0.5h')).toBe(-1800000);
+  });
+
   it('should work with multiple spaces', () => {
     expect(parse('1   s')).toBe(1000);
   });
