@@ -120,7 +120,7 @@ export function parse(str: string): number {
     case 'hrs':
     case 'hr':
     case 'h':
-      return Math.trunc(n) * h;
+      return n * h;
     case 'minutes':
     case 'minute':
     case 'mins':
