@@ -70,9 +70,9 @@ export function ms(
  * parsed
  */
 export function parse(str: string): number {
-  if (typeof str !== 'string' || str.length === 0 || str.length > 1_000_000) {
+  if (typeof str !== 'string' || str.length === 0 || str.length > 100) {
     throw new Error(
-      `Value provided to ms.parse() must be a string with length between 1 and 1000000. value=${JSON.stringify(str)}`,
+      `Value provided to ms.parse() must be a string with length between 1 and 100. value=${JSON.stringify(str)}`,
     );
   }
   const match =
