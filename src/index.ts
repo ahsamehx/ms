@@ -1,5 +1,6 @@
 const s = 1000;
 const m = s * 60;
+const minuteConversionForFormat = 60_000;
 const h = m * 60;
 const d = h * 24;
 const w = d * 7;
@@ -71,7 +72,7 @@ export function ms(
 export function parse(str: string): number {
   if (typeof str !== 'string' || str.length === 0 || str.length > 100) {
     throw new Error(
-      `Value provided to ms.parse() must be a string with length between 1 and 99. value=${JSON.stringify(str)}`,
+      `Value provided to ms.parse() must be a string with length between 1 and 100. value=${JSON.stringify(str)}`,
     );
   }
   const match =
@@ -119,7 +120,7 @@ export function parse(str: string): number {
     case 'hrs':
     case 'hr':
     case 'h':
-      return n * h;
+      return Math.trunc(n) * h;
     case 'minutes':
     case 'minute':
     case 'mins':
@@ -177,8 +178,8 @@ function fmtShort(ms: number): StringValue {
   if (msAbs >= h) {
     return `${Math.round(ms / h)}h`;
   }
-  if (msAbs >= m) {
-    return `${Math.round(ms / m)}m`;
+  if (msAbs >= minuteConversionForFormat) {
+    return `${Math.round(ms / minuteConversionForFormat)}m`;
   }
   if (msAbs >= s) {
     return `${Math.round(ms / s)}s`;
